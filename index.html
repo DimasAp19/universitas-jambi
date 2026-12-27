@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Website profil dan informasi Universitas Jambi - versi demo tugas.">
+  <title>Universitas Jambi | Kampus Pinang Masak</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+/* UNIVERSITAS JAMBI - WEBSITE DEMO */
+:root{--green:#123d32;--green2:#1d5948;--gold:#e4b85e;--cream:#f6f4ee;--ink:#17231f;--muted:#6d7771;--line:#e4e6df;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}body{margin:0;font-family:"DM Sans",sans-serif;color:var(--ink);background:var(--cream)}a{color:inherit;text-decoration:none}.container{width:min(1160px,calc(100% - 44px));margin:auto}
+.site-header{height:82px;background:#fff;position:sticky;top:0;z-index:20;border-bottom:1px solid rgba(20,50,40,.08)}.navbar{height:100%;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:48px;height:48px;border-radius:50%;background:var(--green);color:var(--gold);display:grid;place-items:center;font-weight:800;font-size:13px;letter-spacing:-.5px;border:2px solid var(--gold)}.brand-copy{display:grid;gap:4px}.brand-copy strong{font-size:12px;letter-spacing:1.2px;color:var(--green)}.brand-copy small{font-size:9px;letter-spacing:2px;color:#7a817c}.nav-links{display:flex;align-items:center;gap:30px;font-size:13px;font-weight:600}.nav-links a:not(.nav-cta){color:#46534c}.nav-links a:hover{color:#b3832c}.nav-cta{background:var(--green);color:#fff;padding:13px 20px;border-radius:3px}.menu-toggle{display:none;border:0;background:none;font-size:25px;color:var(--green)}
+.hero{min-height:640px;position:relative;display:flex;align-items:center;color:#fff;background:linear-gradient(90deg,rgba(8,31,25,.92),rgba(8,31,25,.55) 54%,rgba(8,31,25,.12)),url("https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=2000&q=90") center/cover}.hero-shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,25,20,.38),transparent 30%)}.hero-content{position:relative;padding:80px 0 105px}.eyebrow{display:inline-block;color:#a27b31;font-size:10px;font-weight:800;letter-spacing:2.5px;margin-bottom:18px}.eyebrow.light{color:var(--gold)}h1,h2{font-family:"Playfair Display",serif;font-weight:700;letter-spacing:-1.4px}h1{font-size:clamp(48px,7vw,82px);line-height:1.06;margin:0 0 22px;max-width:760px}h1 em,h2 em{font-weight:600;color:var(--gold)}.hero-content>p{max-width:540px;line-height:1.8;color:#e3e9e4;font-size:15px}.hero-actions{display:flex;gap:12px;margin-top:32px}.button{min-height:48px;padding:0 22px;display:inline-flex;align-items:center;justify-content:center;gap:20px;font-size:12px;font-weight:800;border:1px solid transparent;border-radius:2px;cursor:pointer;transition:.2s}.button:hover{transform:translateY(-2px)}.button-gold{background:var(--gold);color:#19251f}.button-outline{border-color:rgba(255,255,255,.55);color:white}.hero-note{margin-top:54px;color:#d4ded7;font-size:11px;letter-spacing:1px}.pulse{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-right:9px}.hero-bottom{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);display:flex;justify-content:space-between;color:#d9e1dc;font-size:9px;letter-spacing:2px}
+.quick-facts{background:#fff;display:grid;grid-template-columns:repeat(4,1fr);padding:30px 38px;box-shadow:0 15px 40px #182b1a0c;position:relative;margin-top:-1px}.quick-facts div{display:grid;gap:6px;padding-left:28px;border-left:1px solid var(--line)}.quick-facts div:first-child{border:0;padding-left:0}.quick-facts strong{font-family:"Playfair Display",serif;color:var(--green);font-size:25px}.quick-facts span{font-size:11px;color:var(--muted)}
+.section{padding:105px 0}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center}.about-image{height:480px;position:relative}.about-image img{width:100%;height:100%;object-fit:cover}.image-label{position:absolute;bottom:22px;left:22px;background:#fff;padding:17px 22px;display:grid;gap:5px}.image-label strong{font-size:11px;letter-spacing:1px;color:var(--green)}.image-label span{font-size:10px;color:var(--muted)}h2{font-size:clamp(36px,4.6vw,55px);line-height:1.12;margin:0 0 22px}h2 em{color:#b88c3e}.about-copy p,.section-heading>p,.agenda-grid>div>p{color:var(--muted);font-size:13px;line-height:1.9}.text-link{display:inline-flex;gap:20px;align-items:center;color:var(--green);font-size:12px;font-weight:800;margin-top:20px;border-bottom:1px solid var(--gold);padding-bottom:8px}
+.faculties-section{background:#eeeee7}.section-heading{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:36px}.section-heading>p{max-width:350px;margin:0 0 5px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:25px}.filter{border:1px solid #d5d9d0;background:transparent;padding:10px 17px;font:600 11px "DM Sans";color:#59645c;cursor:pointer}.filter.active,.filter:hover{background:var(--green);border-color:var(--green);color:#fff}.faculty-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.faculty-card{background:#fff;min-height:250px;padding:25px 22px;position:relative;transition:.2s;border-bottom:2px solid transparent}.faculty-card:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 15px 30px #1a33200d}.card-number{position:absolute;right:20px;top:20px;color:#aab1a9;font-size:10px}.faculty-icon{width:42px;height:42px;background:#f3f0e5;color:#a77b2d;display:grid;place-items:center;font-size:22px;margin-bottom:22px}.faculty-card h3{font-family:"Playfair Display",serif;font-size:18px;line-height:1.25;margin:0 0 10px}.faculty-card p{font-size:11px;color:var(--muted);line-height:1.7;min-height:55px}.faculty-card a,.news-content a{font-size:10px;font-weight:800;color:var(--green);border-bottom:1px solid var(--gold);padding-bottom:5px}.small-note{font-size:10px;color:#7c857d;margin-top:18px}
+.news-section{background:#fff}.news-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:18px}.news-card{background:var(--cream)}.news-card img{width:100%;height:190px;object-fit:cover;display:block}.news-featured img{height:250px}.news-content{padding:22px}.news-content>span{font-size:9px;letter-spacing:1.5px;color:#a27b31;font-weight:800}.news-content h3{font-family:"Playfair Display",serif;font-size:20px;line-height:1.25;margin:12px 0}.news-content p{font-size:11px;line-height:1.7;color:var(--muted);min-height:40px}
+.agenda-section{background:#f0efe8}.agenda-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:100px;align-items:center}.agenda-grid>div>p{max-width:380px;margin-bottom:25px}.button-dark{background:var(--green);color:#fff}.agenda-list{border-top:1px solid #d9ddd4}.agenda-list>a{display:grid;grid-template-columns:55px 1fr 20px;gap:18px;align-items:center;padding:24px 0;border-bottom:1px solid #d9ddd4}.agenda-date{font-family:"Playfair Display",serif;font-size:27px;color:#b58a3d}.agenda-list strong{display:block;font-family:"Playfair Display",serif;font-size:17px}.agenda-list small{display:block;color:var(--muted);font-size:11px;margin-top:7px}.agenda-list b{color:var(--green)}
+.admission-section{background:var(--green);color:#fff;padding:90px 0;position:relative;overflow:hidden}.admission-section:after{content:"UNJA";position:absolute;right:-20px;bottom:-80px;font-family:"Playfair Display";font-weight:800;font-size:250px;color:#ffffff08;pointer-events:none}.admission-grid{display:grid;grid-template-columns:1fr .8fr;gap:100px;align-items:center;position:relative;z-index:1}.admission-grid h2{font-size:clamp(38px,5vw,58px)}.admission-grid>div>p{color:#d0ddd5;font-size:13px;line-height:1.8;max-width:420px}.admission-form{background:#fff;color:var(--ink);padding:32px;display:grid;gap:10px;box-shadow:0 20px 50px #061b1433}.admission-form h3{font-family:"Playfair Display",serif;font-size:23px;margin:0 0 10px}.admission-form label{font-size:10px;font-weight:800;color:#526058;margin-top:5px}.admission-form input,.admission-form select{width:100%;height:43px;border:1px solid #dfe3dc;padding:0 12px;font:12px "DM Sans";background:#fff;color:var(--ink);outline:none}.admission-form input:focus,.admission-form select:focus{border-color:#b58a3d}.form-submit{width:100%;margin-top:10px;border:0}.admission-form>small{font-size:9px;color:#8a938c;line-height:1.5}.form-message{font-size:11px;color:var(--green);margin:0;min-height:14px}
+.footer{background:#0d2b23;color:#fff;padding:45px 0 20px}.footer-top{display:flex;justify-content:space-between;align-items:center;gap:30px;padding-bottom:35px}.brand-footer .brand-mark{background:var(--gold);color:var(--green);border-color:#f5d994}.brand-footer .brand-copy strong{color:#fff}.brand-footer .brand-copy small{color:#aabbb1}.footer-top>p{font-size:12px;line-height:1.8;color:#b8c8be}.footer-links{display:grid;gap:10px;font-size:11px;color:#d3ded7}.footer-links a:hover{color:var(--gold)}.footer-bottom{border-top:1px solid #ffffff20;padding-top:18px;display:flex;justify-content:space-between;color:#9eb0a5;font-size:9px}
+@media(max-width:900px){.nav-links{gap:16px}.faculty-grid{grid-template-columns:repeat(2,1fr)}.about-grid{gap:45px}.agenda-grid,.admission-grid{gap:45px}.news-grid{grid-template-columns:1fr 1fr}.news-featured{grid-column:span 2}.news-featured img{height:230px}}
+@media(max-width:680px){.container{width:min(100% - 32px,560px)}.site-header{height:70px}.brand-mark{width:42px;height:42px}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:70px;left:0;right:0;background:#fff;padding:18px 22px 24px;box-shadow:0 15px 20px #00000012;flex-direction:column;align-items:stretch;gap:0}.nav-links.open{display:flex}.nav-links a{padding:13px 5px}.nav-links .nav-cta{text-align:center;margin-top:8px}.hero{min-height:610px;background-position:58% center}.hero-content{padding:70px 0 90px}h1{font-size:51px}.hero-content>p{font-size:13px}.hero-actions{flex-wrap:wrap}.hero-bottom{font-size:8px}.quick-facts{grid-template-columns:1fr 1fr;gap:22px;padding:25px}.quick-facts div{padding-left:15px}.quick-facts div:nth-child(odd){border-left:0;padding-left:0}.quick-facts strong{font-size:22px}.section{padding:72px 0}.about-grid{grid-template-columns:1fr;gap:38px}.about-image{height:330px}.section-heading{display:block}.section-heading>p{margin-top:18px}.faculty-grid{grid-template-columns:1fr}.faculty-card{min-height:0}.faculty-card p{min-height:0}.news-grid{grid-template-columns:1fr}.news-featured{grid-column:auto}.news-card img,.news-featured img{height:210px}.agenda-grid,.admission-grid{grid-template-columns:1fr;gap:35px}.admission-section{padding:70px 0}.admission-form{padding:24px}.footer-top{align-items:flex-start;flex-direction:column}.footer-bottom{gap:10px;flex-direction:column}.filters{gap:6px}.filter{padding:9px 12px}}
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar container">
+      <a class="brand" href="#beranda" aria-label="Universitas Jambi beranda">
+        <span class="brand-mark">UNJA</span>
+        <span class="brand-copy"><strong>UNIVERSITAS JAMBI</strong><small>KAMPUS PINANG MASAK</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka menu" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#beranda">Beranda</a>
+        <a href="#tentang">Tentang</a>
+        <a href="#fakultas">Fakultas</a>
+        <a href="#berita">Berita</a>
+        <a href="#agenda">Agenda</a>
+        <a class="nav-cta" href="#pendaftaran">Pendaftaran</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="beranda">
+      <div class="hero-shade"></div>
+      <div class="container hero-content">
+        <span class="eyebrow light">KAMPUS PINANG MASAK · JAMBI</span>
+        <h1>Raih masa depan,<br><em>mulai dari UNJA.</em></h1>
+        <p>Tempat bertumbuh, berinovasi, dan mengembangkan potensi untuk memberi dampak bagi masyarakat.</p>
+        <div class="hero-actions">
+          <a class="button button-gold" href="#fakultas">Jelajahi Fakultas <span>↗</span></a>
+          <a class="button button-outline" href="#tentang">Kenali UNJA</a>
+        </div>
+        <div class="hero-note"><span class="pulse"></span> Universitas Jambi · Berdiri sejak 1963</div>
+      </div>
+      <div class="hero-bottom container">
+        <span>ILMU · INOVASI · KOLABORASI</span><span>01 / 04</span>
+      </div>
+    </section>
+
+    <section class="quick-facts container" aria-label="Informasi singkat">
+      <div><strong>1963</strong><span>Tahun berdiri</span></div>
+      <div><strong>Mendalo</strong><span>Kampus utama</span></div>
+      <div><strong>Jambi</strong><span>Indonesia</span></div>
+      <div><strong>UNJA</strong><span>Kampus Pinang Masak</span></div>
+    </section>
+
+    <section class="section about-section" id="tentang">
+      <div class="container about-grid">
+        <div class="about-image">
+          <img src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1000&q=85" alt="Ilustrasi gedung kampus dan lingkungan pendidikan">
+          <div class="image-label"><strong>UNIVERSITAS JAMBI</strong><span>Tempat menyiapkan masa depan</span></div>
+        </div>
+        <div class="about-copy">
+          <span class="eyebrow">SELAMAT DATANG DI UNJA</span>
+          <h2>Mengembangkan ilmu,<br><em>membangun masa depan.</em></h2>
+          <p>Universitas Jambi (UNJA) merupakan perguruan tinggi negeri yang berlokasi di Provinsi Jambi. UNJA terus mengembangkan pendidikan, penelitian, dan pengabdian kepada masyarakat.</p>
+          <p>Kampus utama UNJA berada di Mendalo, Kabupaten Muaro Jambi, dengan lingkungan kampus yang mendukung kegiatan akademik dan pengembangan mahasiswa.</p>
+          <a class="text-link" href="https://www.unja.ac.id/unja/" target="_blank" rel="noopener">Baca profil resmi UNJA <span>→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faculties-section" id="fakultas">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="eyebrow">PILIH JALURMU</span><h2>Temukan bidang<br><em>yang kamu minati.</em></h2></div>
+          <p>Kenali fakultas dan beberapa program studi di Universitas Jambi. Pilih kategori untuk menyaring pilihan.</p>
+        </div>
+        <div class="filters" id="facultyFilters">
+          <button class="filter active" data-filter="semua">Semua</button>
+          <button class="filter" data-filter="pendidikan">Pendidikan</button>
+          <button class="filter" data-filter="sains">Sains & Teknologi</button>
+          <button class="filter" data-filter="ekonomi">Ekonomi</button>
+          <button class="filter" data-filter="lainnya">Lainnya</button>
+        </div>
+        <div class="faculty-grid" id="facultyGrid">
+          <article class="faculty-card" data-category="pendidikan"><span class="card-number">01</span><div class="faculty-icon">✦</div><h3>Fakultas Keguruan dan Ilmu Pendidikan</h3><p>Pendidikan Bahasa Inggris, Pendidikan Matematika, PGSD, dan lainnya.</p><a href="https://www.unja.ac.id/program-sarjana/" target="_blank" rel="noopener">Lihat program studi ↗</a></article>
+          <article class="faculty-card" data-category="lainnya"><span class="card-number">02</span><div class="faculty-icon">§</div><h3>Fakultas Hukum</h3><p>Ilmu Hukum serta bidang kajian hukum dan tata kelola.</p><a href="https://www.unja.ac.id/program-sarjana/" target="_blank" rel="noopener">Lihat program studi ↗</a></article>
+          <article class="faculty-card" data-category="ekonomi"><span class="card-number">03</span><div class="faculty-icon">↗</div><h3>Fakultas Ekonomi dan Bisnis</h3><p>Manajemen, Akuntansi, Ekonomi Pembangunan, dan Bisnis Digital.</p><a href="https://www.unja.ac.id/program-sarjana/" target="_blank" rel="noopener">Lihat program studi ↗</a></article>
+          <article class="faculty-card" data-category="lainnya"><span class="card-number">04</span><div class="faculty-icon">❋</div><h3>Fakultas Pertanian</h3><p>Agribisnis, Agroekoteknologi, dan bidang pertanian.</p><a href="https://www.unja.ac.id/program-sarjana/" target="_blank" rel="noopener">Lihat program studi ↗</a></article>
+          <article class="faculty-card" data-category="lainnya"><span class="card-number">05</span><div class="faculty-icon">⌁</div><h3>Fakultas Peternakan</h3><p>Peternakan dan bidang sumber daya perikanan.</p><a href="https://www.unja.ac.id/program-sarjana/" target="_blank" rel="noopener">Lihat program studi ↗</a></article>
+          <article class="faculty-card" data-category="sains"><span class="card-number">06</span><div class="faculty-icon">⌘</div><h3>Fakultas Sains dan Teknologi</h3><p>Sistem Informasi, Informatika, Biologi, Kimia, dan teknik.</p><a href="https://www.unja.ac.id/program-sarjana/" target="_blank" rel="noopener">Lihat program studi ↗</a></article>
+          <article class="faculty-card" data-category="sains"><span class="card-number">07</span><div class="faculty-icon">✚</div><h3>Fakultas Kedokteran dan Ilmu Kesehatan</h3><p>Kedokteran, Keperawatan, Psikologi, dan bidang kesehatan.</p><a href="https://www.unja.ac.id/program-sarjana/" target="_blank" rel="noopener">Lihat program studi ↗</a></article>
+          <article class="faculty-card" data-category="lainnya"><span class="card-number">08</span><div class="faculty-icon">◎</div><h3>Bidang ilmu lainnya</h3><p>Jelajahi pilihan program studi lain melalui daftar resmi UNJA.</p><a href="https://www.unja.ac.id/program-sarjana/" target="_blank" rel="noopener">Lihat semua program ↗</a></article>
+        </div>
+        <p class="small-note">Daftar ini merupakan ringkasan tampilan. Periksa situs resmi UNJA untuk daftar fakultas, program studi, dan informasi terbaru.</p>
+      </div>
+    </section>
+
+    <section class="section news-section" id="berita">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="eyebrow">KABAR KAMPUS</span><h2>Cerita dan kabar<br><em>dari UNJA.</em></h2></div>
+          <a class="text-link" href="https://www.unja.ac.id/" target="_blank" rel="noopener">Kunjungi situs resmi <span>→</span></a>
+        </div>
+        <div class="news-grid">
+          <article class="news-card news-featured"><img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1200&q=85" alt="Mahasiswa di lingkungan universitas"><div class="news-content"><span>KEHIDUPAN KAMPUS</span><h3>Ruang belajar untuk tumbuh dan berkolaborasi</h3><p>Kenali lingkungan akademik dan berbagai kesempatan pengembangan diri di kampus.</p><a href="https://www.unja.ac.id/" target="_blank" rel="noopener">Baca informasi UNJA ↗</a></div></article>
+          <article class="news-card"><img src="https://images.unsplash.com/photo-1531487766725-3d4c9f8b8b2f?auto=format&fit=crop&w=900&q=85" alt="Diskusi dan kolaborasi mahasiswa"><div class="news-content"><span>AKADEMIK</span><h3>Belajar, meneliti, dan berinovasi</h3><p>Jelajahi kegiatan akademik dan penelitian kampus.</p><a href="https://www.unja.ac.id/" target="_blank" rel="noopener">Selengkapnya ↗</a></div></article>
+          <article class="news-card"><img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=900&q=85" alt="Kegiatan mahasiswa di kampus"><div class="news-content"><span>KEMAHASISWAAN</span><h3>Aktif berkegiatan, perluas pengalaman</h3><p>Temukan informasi kegiatan dan kehidupan mahasiswa.</p><a href="https://simawa.unja.ac.id/" target="_blank" rel="noopener">Portal kemahasiswaan ↗</a></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section agenda-section" id="agenda">
+      <div class="container agenda-grid">
+        <div><span class="eyebrow">INFORMASI PENTING</span><h2>Agenda &<br><em>informasi kampus.</em></h2><p>Jadwal penerimaan mahasiswa baru dan agenda akademik dapat berubah. Gunakan kanal resmi untuk memastikan informasi.</p><a class="button button-dark" href="https://www.unja.ac.id/" target="_blank" rel="noopener">Lihat pengumuman resmi ↗</a></div>
+        <div class="agenda-list">
+          <a href="https://www.unja.ac.id/" target="_blank" rel="noopener"><span class="agenda-date">01</span><span><strong>Informasi penerimaan mahasiswa baru</strong><small>Cek jalur seleksi, jadwal, dan persyaratan terbaru.</small></span><b>↗</b></a>
+          <a href="https://www.unja.ac.id/" target="_blank" rel="noopener"><span class="agenda-date">02</span><span><strong>Kalender akademik</strong><small>Informasi kegiatan perkuliahan dan akademik.</small></span><b>↗</b></a>
+          <a href="https://pkkmb.unja.ac.id/" target="_blank" rel="noopener"><span class="agenda-date">03</span><span><strong>Informasi mahasiswa baru</strong><small>Kenali lingkungan kampus dan kegiatan pengenalan kampus.</small></span><b>↗</b></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="admission-section" id="pendaftaran">
+      <div class="container admission-grid">
+        <div><span class="eyebrow light">LANGKAH AWAL MASA DEPANMU</span><h2>Siap menjadi<br><em>bagian dari UNJA?</em></h2><p>Isi formulir demo berikut untuk mencoba interaksi halaman. Formulir ini tidak mengirim atau menyimpan data pendaftaran.</p></div>
+        <form class="admission-form" id="admissionForm">
+          <h3>Formulir minat informasi</h3>
+          <label for="fullName">Nama lengkap</label><input id="fullName" name="fullName" type="text" placeholder="Masukkan nama lengkap" required>
+          <label for="email">Email</label><input id="email" name="email" type="email" placeholder="nama@email.com" required>
+          <label for="studyProgram">Program studi yang diminati</label>
+          <select id="studyProgram" name="studyProgram" required><option value="">Pilih program studi</option><option>Sistem Informasi</option><option>Informatika</option><option>Manajemen</option><option>Ilmu Hukum</option><option>Pendidikan Matematika</option><option>Kedokteran</option><option>Program studi lainnya</option></select>
+          <button class="button button-gold form-submit" type="submit">Kirim formulir demo <span>→</span></button>
+          <p class="form-message" id="formMessage" role="status"></p>
+          <small>Simulasi website tugas — bukan formulir pendaftaran resmi UNJA.</small>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-top">
+      <a class="brand brand-footer" href="#beranda"><span class="brand-mark">UNJA</span><span class="brand-copy"><strong>UNIVERSITAS JAMBI</strong><small>KAMPUS PINANG MASAK</small></span></a>
+      <p>Mengembangkan ilmu pengetahuan,<br>mendorong inovasi, memberi dampak.</p>
+      <div class="footer-links"><a href="https://www.unja.ac.id/" target="_blank" rel="noopener">Website resmi</a><a href="https://www.unja.ac.id/program-sarjana/" target="_blank" rel="noopener">Program sarjana</a><a href="https://pkkmb.unja.ac.id/" target="_blank" rel="noopener">PKKMB UNJA</a></div>
+    </div>
+    <div class="container footer-bottom"><span>© 2026 Website demo Universitas Jambi.</span><span>Dibuat untuk proyek pembelajaran.</span></div>
+  </footer>
+
+  <script>
+// Navigasi mobile
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", () => {
+  const isOpen = navLinks.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+  menuToggle.textContent = isOpen ? "×" : "☰";
+});
+
+navLinks.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.textContent = "☰";
+  });
+});
+
+// Filter kartu fakultas
+const filterButtons = document.querySelectorAll(".filter");
+const facultyCards = document.querySelectorAll(".faculty-card");
+
+filterButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    filterButtons.forEach((item) => item.classList.remove("active"));
+    button.classList.add("active");
+
+    const selected = button.dataset.filter;
+    facultyCards.forEach((card) => {
+      const shouldShow = selected === "semua" || card.dataset.category === selected;
+      card.hidden = !shouldShow;
+    });
+  });
+});
+
+// Formulir demo: tidak mengirim data ke server
+const admissionForm = document.getElementById("admissionForm");
+const formMessage = document.getElementById("formMessage");
+
+admissionForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  if (!admissionForm.reportValidity()) return;
+
+  const name = document.getElementById("fullName").value.trim();
+  formMessage.textContent = `Terima kasih, ${name}! Formulir demo berhasil dicoba. Data tidak dikirim atau disimpan.`;
+  admissionForm.reset();
+});
+
+  </script>
+</body>
+</html>
